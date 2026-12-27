@@ -255,6 +255,9 @@ def run_step(state: BotState) -> None:
         state.picks = pick_contracts(state)
         state.next_pick = time.time() + DAY_SEC if state.picks else 0
         log(f"Daily picks: {', '.join(state.picks) or 'none'}")
+    if not state.picks:
+        log("No picks; skipping orders this tick")
+        return
     symbols = list(dict.fromkeys([*state.picks, *held]))
     prices = fetch_public_prices(state, symbols)
     cap = equity * Decimal('0.02')
